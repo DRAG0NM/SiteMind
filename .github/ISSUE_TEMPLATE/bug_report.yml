@@ -1,0 +1,102 @@
+name: Bug report
+description: 报告可复现的问题（界面、数据、评测或文档）
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。提交前请先搜索现有 Issue。
+        涉及密钥、个人路径、真实设备信息或未公开资料的内容请先脱敏；敏感问题请直接联系维护者。
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: 问题类型
+      options:
+        - 启动 / 装配
+        - 值守与派发
+        - 专家与会诊
+        - 裁决与执行
+        - 资料入库与知识图谱
+        - 电量账本与指标
+        - 展示页 / 工作台界面
+        - 文档与示例
+        - 其他
+    validations:
+      required: true
+
+  - type: dropdown
+    id: mode
+    attributes:
+      label: 运行方式
+      options:
+        - live（连接 Nexent 实跑）
+        - trial / evaluation（回测或评测）
+        - 离线演示（demo_factory / 标准演示场景）
+        - 只跑测试或静态检查
+        - 阅读文档
+        - 不确定
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: 环境
+      placeholder: 操作系统 / Python 版本 / Node 版本 / Nexent 版本 / 浏览器
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 执行的命令或页面操作
+        2. 回放时间点（如 08:05）或运行 ID
+        3. 稳定复现所需的连续操作步骤
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际结果
+      placeholder: 请粘贴错误提示原文；截图可直接拖入本输入框
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 日志与证据
+      placeholder: |
+        相关运行 ID / trace_id、错误码（PLANTKG_E_…）、day.json 片段或测试输出。
+        请先确认不含密钥与个人路径。
+
+  - type: dropdown
+    id: data_nature
+    attributes:
+      label: 相关数据性质（可选）
+      options:
+        - measured（实测）
+        - derived（公开数据推算）
+        - simulated（仿真）
+        - synthetic（按常理编写）
+        - configured（配置）
+        - 不确定或混合
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已搜索过现有 Issue，确认不是重复问题
+          required: true
+        - label: 我已移除密钥、个人路径与真实设备等敏感信息
+          required: true
+        - label: 如问题涉及安全或隐私，我会直接联系维护者而不是公开发布
